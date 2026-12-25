@@ -1,6 +1,21 @@
 ---
-- name: Deployer un site statique avec Nginx
-  hosts: webservers
-  become: true
-  roles:
-    - nginx
+- name: Déployer la page Nginx sur la cible Docker
+  hosts: docker_targets
+  become: false
+  gather_facts: false
+
+  tasks:
+    - name: Déployer index.html
+      ansible.builtin.raw: |
+        cat << 'HTML' > /usr/share/nginx/html/index.html
+        <!DOCTYPE html>
+        <html lang="fr">
+        <head><meta charset="utf-8"><title>Projet Ansible Nginx</title></head>
+        <body><h1>Deploiement reussi via Ansible (Livrable 2)</h1></body>
+        </html>
+        HTML
+      register: deploy_html
+
+    - name: Recharger Nginx
+      ansible.builtin.raw: nginx -s reload
+      when: deploy_html.changed

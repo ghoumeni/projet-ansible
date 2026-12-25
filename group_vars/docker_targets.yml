@@ -1,0 +1,4 @@
+---
+nginx_site_title: "Projet Ansible Nginx — Livrable 3"
+nginx_env: "WSL-Docker-Tunis"
+nginx_owner: "GHOUMA RYM"
