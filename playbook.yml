@@ -1,0 +1,6 @@
+---
+- name: Deployer un site statique avec Nginx
+  hosts: webservers
+  become: true
+  roles:
+    - nginx

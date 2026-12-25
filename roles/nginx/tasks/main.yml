@@ -1,0 +1,19 @@
+---
+- name: Installer Nginx
+  ansible.builtin.apt:
+    name: nginx
+    state: present
+    update_cache: true
+- name: Deployer la page statique
+  ansible.builtin.copy:
+    src: "{{ playbook_dir }}/site/index.html"
+    dest: /var/www/html/index.html
+    owner: www-data
+    group: www-data
+    mode: "0644"
+  notify: Reload nginx
+- name: Demarrer et activer Nginx
+  ansible.builtin.service:
+    name: nginx
+    state: started
+    enabled: true
